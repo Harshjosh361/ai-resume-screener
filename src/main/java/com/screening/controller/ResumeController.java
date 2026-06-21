@@ -124,7 +124,7 @@ public class ResumeController {
     public ResponseEntity<Map<String, Object>> healthCheck() {
         Map<String, Object> status = new HashMap<>();
         status.put("status", "UP");
-        status.put("service", "AI Resume Screener");
+        status.put("service", "HireStream");
         status.put("timestamp", java.time.LocalDateTime.now().toString());
         return ResponseEntity.ok(status);
     }

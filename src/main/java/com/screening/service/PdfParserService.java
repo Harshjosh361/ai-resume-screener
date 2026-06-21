@@ -1,13 +1,13 @@
 package com.screening.service;
 
 import lombok.extern.slf4j.Slf4j;
+import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.io.InputStream;
 
 /**
  * Service for extracting plain text from uploaded PDF resume files.
@@ -27,8 +27,7 @@ public class PdfParserService {
     public String extractText(MultipartFile file) throws IOException {
         log.info("Parsing PDF file: {} (size: {} bytes)", file.getOriginalFilename(), file.getSize());
 
-        try (InputStream inputStream = file.getInputStream();
-             PDDocument document = PDDocument.load(inputStream)) {
+        try (PDDocument document = Loader.loadPDF(file.getBytes())) {
 
             if (document.isEncrypted()) {
                 throw new IOException("Cannot process encrypted PDF. Please remove password protection.");

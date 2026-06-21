@@ -14,7 +14,7 @@
     <groupId>com.screening</groupId>
     <artifactId>ai-resume-screener</artifactId>
     <version>1.0.0</version>
-    <name>AI Resume Screener</name>
+    <name>HireStream</name>
     <description>Event-driven AI Resume Screening System with Spring Boot, Kafka, and PostgreSQL</description>
 
     <properties>

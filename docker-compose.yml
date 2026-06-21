@@ -1,4 +1,3 @@
-
 services:
   # PostgreSQL Database
   postgres:
@@ -27,19 +26,13 @@ services:
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
-    healthcheck:
-      test: ["CMD", "echo", "ruok", "|", "nc", "localhost", "2181"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
 
   # Apache Kafka Broker
   kafka:
     image: confluentinc/cp-kafka:7.5.0
     container_name: resume-kafka
     depends_on:
-      zookeeper:
-        condition: service_started
+      - zookeeper
     ports:
       - "9092:9092"
       - "29092:29092"
@@ -51,24 +44,24 @@ services:
       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
-    healthcheck:
-      test: ["CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9092"]
-      interval: 15s
-      timeout: 10s
-      retries: 10
 
-  # Kafka UI for monitoring (optional but very useful)
-  kafka-ui:
-    image: provectuslabs/kafka-ui:latest
-    container_name: resume-kafka-ui
-    depends_on:
-      - kafka
+  # Spring Boot Backend
+  backend:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: resume-backend
     ports:
-      - "8090:8080"
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
     environment:
-      KAFKA_CLUSTERS_0_NAME: resume-cluster
-      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
-      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
+      # Override application.yml to point to Docker container names
+      SPRING_DATASOURCE_URL: jdbc:postgresql://resume-postgres:5432/resume_screening
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: resume-kafka:29092
 
 volumes:
   postgres_data:

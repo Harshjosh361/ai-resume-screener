@@ -102,7 +102,7 @@ const UploadPage = () => {
   return (
     <div className="container">
       <div className="upload-header">
-        <h1>AI-Powered <span className="text-gradient">Resume Screening</span></h1>
+        <h1>Welcome to <span className="text-gradient">HireStream</span></h1>
         <p className="subtitle">Upload your PDF resume to receive instant, intelligent feedback on your profile matching.</p>
       </div>
 

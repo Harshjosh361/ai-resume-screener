@@ -12,7 +12,7 @@ const Layout = ({ children }) => {
         <div className="container nav-container">
           <Link to="/" className="nav-brand">
             <BrainCircuit className="nav-logo" size={28} />
-            <span className="nav-title">NextGen <span className="text-gradient">Screening</span></span>
+            <span className="nav-title">Hire<span className="text-gradient">Stream</span></span>
           </Link>
           <nav className="nav-links">
             <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}>
